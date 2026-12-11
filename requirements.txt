@@ -9,3 +9,16 @@ paramiko
 pyftpdlib
 python_slugify
 webdav4[fsspec]
+
+# --- TRESCLOUD: fork congelado en 18.0 para Odoo.sh (Python 3.12) ---
+# Versiones fijadas del stack S3 = las que funcionan en produccion en LABMAC (v18, pip freeze
+# jun-dic 2026, ~1M adjuntos migrados). Sin ellas, boto3 sin version choca con el pin de
+# botocore de aiobotocore y el resolver de pip retrocede por decenas de versiones hasta agotar
+# el tiempo del build de Odoo.sh (Cierfilms, 2026-12-10: "Timeout reached: process interrupted").
+# Validado con `pip --dry-run` sobre el requirements combinado real en Odoo.sh: 0 retrocesos.
+# Al actualizar este fork desde OCA hay que revalidar estas versiones y los conflictos.
+fsspec==2026.1.0
+s3fs==0.4.2
+boto3==1.43.20
+botocore==1.43.20
+s3transfer==0.18.0
