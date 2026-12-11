@@ -22,3 +22,11 @@ s3fs==0.4.2
 boto3==1.43.20
 botocore==1.43.20
 s3transfer==0.18.0
+
+# Pins adicionales (stack LABMAC): msgraphfs (OneDrive, no lo usamos) trae Authlib reciente, y este
+# fuerza cryptography a la ultima version (51.x), que rompe el pyOpenSSL 23.2.0 del sistema Odoo.sh:
+# "AttributeError: module 'lib' has no attribute 'GEN_EMAIL'" y odoo-bin no arranca (Cierfilms, 2026-12-11).
+cryptography==42.0.8
+Authlib==1.6.12
+msgraphfs==0.4
+cffi==2.0.0
