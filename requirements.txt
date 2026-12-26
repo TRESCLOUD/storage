@@ -17,8 +17,10 @@ webdav4[fsspec]
 # el tiempo del build de Odoo.sh (Cierfilms, 2026-12-10: "Timeout reached: process interrupted").
 # Validado con `pip --dry-run` sobre el requirements combinado real en Odoo.sh: 0 retrocesos.
 # Al actualizar este fork desde OCA hay que revalidar estas versiones y los conflictos.
+# s3fs==0.4.2 (de 2020, copiado de LABMAC) daba falsos "no existe" al reintentar una clave en el mismo proceso
+# y avisaba "s3fs is very old"; 2026.1.0 es la version que corresponde a fsspec==2026.1.0 (MC-028).
 fsspec==2026.1.0
-s3fs==0.4.2
+s3fs==2026.1.0
 boto3==1.43.20
 botocore==1.43.20
 s3transfer==0.18.0
